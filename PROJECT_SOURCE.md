@@ -117,14 +117,7 @@ curl -b c.txt localhost:8080/api/auth/current-user
 ```
 mashstroy-backend/
 ├── pom.xml
-├── db/
-│   ├── 2026-11-27_auth.sql          (исторический, не применялся)
-│   └── schema_2026-11-28.sql        (фактический DDL схемы mech)
 ├── docs/
-│   ├── PROJECT_SOURCE.md            (этот файл)
-│   ├── PROJECT_STATE.md
-│   ├── chat-2026-11-27.md
-│   └── chat-2026-11-28.md
 └── src/main/
     ├── java/mashstroy/backend/
     │   ├── BackendApplication.java
@@ -162,7 +155,6 @@ mashstroy-backend/
     │       └── SessionContextService.java
     └── resources/
         └── application.properties
-```
 
 ---
 
