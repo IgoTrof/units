@@ -1,40 +1,4 @@
-# mashstroi — самодостаточный слепок проекта (для переноса)
 
-> Обновлён: **2026-11-30**. Заменяет прежний `PROJECT_SOURCE.md`
-> (там были старые пакеты `mashstroy.backend`, `jakarta.*` и Spring Boot 3.3.5).
->
-> **В этом файле нет DDL создания таблиц.** Схема БД на целевой машине уже есть —
-> ниже только *описание* структуры таблиц, чтобы сверить её перед запуском.
-> Скрипт миграции `calc.user_name → user_id` лежит отдельно:
-> `db/2026-11-30_calc_user_id.sql`.
-
-## Что это
-
-Полный снимок исходников бэкенда «Машстрой»: 26 `.java`-файлов, `pom.xml`,
-`application.properties` и инструкция восстановления. Предназначен для переноса
-на машину без доступа к репозиторию зависимостей (только браузер + локальный
-Maven-репозиторий).
-
-Скриншоты (`info/*.jpg`, `src/main/java/jpg/`, ~300 МБ) в слепок **не входят**.
-
-## Что изменилось с прошлого слепка
-
-| Было | Стало |
-|---|---|
-| Spring Boot 3.3.5 | **Spring Boot 2.7.8** (на ПК1 в repo-all есть только она) |
-| `jakarta.persistence.*`, `jakarta.servlet.*` | **`javax.persistence.*`, `javax.servlet.*`** |
-| `authorizeHttpRequests` + `requestMatchers` | **`authorizeRequests` + `antMatchers`** (Spring Security 5.7) |
-| `spring-boot-starter-validation` | **удалён** (нет в repo-all); проверка полей вручную |
-| пакет `mashstroy.backend.*` | **`mashstroi.*`** |
-| артефакт `mashstroy:backend` | **`mashstroi:mashstroi`** |
-| `mech.calc.user_name varchar` | **`mech.calc.user_id numeric`** |
-
-## Требования
-
-- **JDK 17** (на целевой машине). Проект компилируется под `--release 17`.
-- **Maven** — можно встроенный в IntelliJ:
-  `/Applications/IntelliJ IDEA CE.app/Contents/plugins/maven/lib/maven3/bin/mvn`
-- **PostgreSQL 16**, БД `mech`, схема `mech`.
 - В локальном Maven-репозитории должны быть: `spring-boot-starter-parent:2.7.8`,
   `spring-boot-starter-web/data-jpa/security/aop:2.7.8`, `postgresql`,
   `lombok` (идёт из parent — 1.18.24).
@@ -49,12 +13,7 @@ Maven-репозиторий).
 ```
 mashstroy-backend/
 ├── pom.xml
-├── db/
-│   ├── 2026-11-30_calc_user_id.sql      # миграция calc.user_name -> user_id
-│   └── schema_2026-11-28.sql            # старый pg_dump (историческое)
 ├── docs/
-│   ├── PROJECT_STATE.md                 # состояние работ
-│   └── PROJECT_SOURCE.md                # этот файл
 └── src/main/
     ├── java/mashstroi/
     │   ├── BackendApplication.java
